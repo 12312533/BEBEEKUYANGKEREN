@@ -1,0 +1,512 @@
+/* ================= ROOT VARIABLES & RESET ================= */
+:root {
+    --bg-light: #F5EFE6;
+    --bg-mid: #E8DCCB;
+    --accent-tan: #D7C4AE;
+    --accent-brown: #C8A27A;
+    --text-brown: #8B6B4A;
+    --text-dark: #4A3B2F;
+    --white-glass: rgba(255, 255, 255, 0.55);
+    --border-glass: rgba(255, 255, 255, 0.75);
+    
+    --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sweet: 'Caveat', cursive;
+    --font-elegant: 'Playfair Display', serif;
+    
+    --shadow-soft: 0 10px 30px rgba(74, 59, 47, 0.08);
+    --shadow-float: 0 20px 40px rgba(74, 59, 47, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-main);
+    background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-mid) 50%, var(--accent-tan) 100%);
+    background-attachment: fixed;
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ================= GRAIN & FLOATING BLOBS ================= */
+.grain-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 10;
+}
+
+#particle-canvas {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    z-index: 0;
+    animation: floatBlob 20s infinite alternate ease-in-out;
+}
+
+.blob-1 { width: 400px; height: 400px; background: #E8DCCB; top: -100px; left: -100px; }
+.blob-2 { width: 500px; height: 500px; background: #C8A27A; bottom: -150px; right: -100px; animation-duration: 25s; }
+.blob-3 { width: 350px; height: 350px; background: #F5EFE6; top: 40%; left: 60%; animation-duration: 18s; }
+
+@keyframes floatBlob {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, 80px) scale(1.15); }
+}
+
+/* ================= LOADING SCREEN ================= */
+#loading-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--bg-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.loader-content {
+    text-align: center;
+    max-width: 300px;
+    width: 85%;
+}
+
+.heart-pulse {
+    font-size: 3.5rem;
+    animation: heartbeat 1s infinite alternate cubic-bezier(0.4, 0, 0.6, 1);
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 10px 15px rgba(200, 162, 122, 0.4));
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.25); }
+}
+
+.loader-text {
+    font-family: var(--font-sweet);
+    font-size: 1.8rem;
+    color: var(--text-brown);
+    margin-bottom: 1.5rem;
+}
+
+.progress-bar-container {
+    width: 100%; height: 12px;
+    background: var(--accent-tan);
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 2px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent-brown), var(--text-brown));
+    border-radius: 20px;
+    transition: width 0.1s linear;
+}
+
+.loading-percentage {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+/* ================= BGM CONTROLLER (BOTTOM RIGHT) ================= */
+.bgm-controller {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 8px 14px;
+    border-radius: 30px;
+    border: 1px solid var(--border-glass);
+    box-shadow: var(--shadow-float);
+    transition: all 0.3s ease;
+}
+
+.bgm-btn {
+    background: none; border: none;
+    display: flex; align-items: center; gap: 6px;
+    cursor: pointer; font-family: var(--font-main);
+    font-weight: 700; color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+.music-icon { font-size: 1.2rem; }
+.bgm-btn.playing .music-icon { animation: spin 4s linear infinite; }
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+.volume-slider-container { width: 70px; display: flex; align-items: center; }
+#bgm-volume {
+    width: 100%; height: 5px;
+    accent-color: var(--text-brown);
+    cursor: pointer;
+}
+
+/* ================= MAIN CONTAINER & SECTIONS ================= */
+.main-container {
+    position: relative;
+    z-index: 5;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.section {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 0;
+}
+
+.section-title {
+    font-family: var(--font-sweet);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.section-desc {
+    color: var(--text-brown);
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+}
+
+/* ================= SECTION 1: HEADLINE ================= */
+.badge-tag {
+    background: var(--white-glass);
+    border: 1px solid var(--border-glass);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-brown);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    animation: floatUp 3s infinite alternate ease-in-out;
+}
+
+.main-title {
+    font-family: var(--font-main);
+    font-size: clamp(2rem, 7vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 20px rgba(200, 162, 122, 0.3);
+}
+
+.heart-deco { display: inline-block; animation: bounce 2s infinite ease-in-out; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.subtitle {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    color: var(--text-brown);
+    max-width: 500px;
+    margin-bottom: 3rem;
+}
+
+.scroll-indicator {
+    cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-weight: 600; font-size: 0.85rem; color: var(--text-brown);
+    opacity: 0.8; transition: opacity 0.3s;
+}
+.scroll-indicator:hover { opacity: 1; }
+.arrow-down { font-size: 1.2rem; animation: scrollBounce 1.5s infinite; }
+@keyframes scrollBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+/* ================= SECTION 2: KOREAN PHOTOBOX ================= */
+.korean-photobox {
+    background: #FFFFFF;
+    padding: 30px 25px 20px;
+    border-radius: 4px;
+    box-shadow: var(--shadow-float);
+    position: relative;
+    max-width: 380px; width: 100%;
+    display: flex; flex-direction: column; gap: 20px;
+    border: 10px solid #FFFFFF;
+}
+
+.tape {
+    position: absolute;
+    width: 100px; height: 30px;
+    background: rgba(215, 196, 174, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 15;
+}
+.tape-top-left { top: -12px; left: -25px; transform: rotate(-35deg); }
+.tape-top-right { top: -12px; right: -25px; transform: rotate(35deg); }
+.tape-center { top: -15px; left: 50%; transform: translateX(-50%) rotate(-3deg); width: 130px; }
+
+.photo-frame {
+    position: relative;
+    background: #F9F8F6;
+    padding: 12px;
+    border-radius: 4px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.photo-frame:hover {
+    transform: scale(1.04) rotate(1deg);
+    z-index: 5;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.photo-img {
+    width: 100%; aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 2px;
+    margin-bottom: 8px;
+    filter: contrast(1.02) saturate(1.05);
+}
+
+.photo-caption {
+    font-family: var(--font-sweet);
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    display: block;
+}
+
+.sticker {
+    position: absolute; font-size: 1.8rem;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    z-index: 2; pointer-events: none;
+    animation: floatUp 4s infinite alternate ease-in-out;
+}
+.sticker-1 { top: -10px; right: -10px; }
+.sticker-2 { bottom: 25px; left: -10px; animation-delay: 1s; }
+.sticker-3 { top: -10px; left: -10px; animation-delay: 2s; }
+
+.photobox-footer {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 2px; color: #A89F91;
+    margin-top: 10px;
+}
+
+/* ================= SECTION 3: MUSIC PLAYER ================= */
+.music-player-card {
+    background: var(--white-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: var(--shadow-float);
+    max-width: 450px; width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.player-header {
+    display: flex; align-items: center; gap: 15px;
+    margin-bottom: 25px; text-align: left;
+}
+
+.disc-icon { font-size: 3rem; transition: transform 0.5s; }
+.music-player-card.playing .disc-icon { animation: spin 3s linear infinite; }
+
+.track-title { font-weight: 700; font-size: 1.2rem; color: var(--text-dark); }
+.track-artist { font-size: 0.85rem; color: var(--text-brown); }
+
+.visualizer {
+    display: flex; justify-content: center; align-items: flex-end;
+    gap: 6px; height: 35px; margin-bottom: 20px;
+}
+
+.bar {
+    width: 6px; height: 6px;
+    background: var(--accent-brown);
+    border-radius: 3px;
+    transition: height 0.2s ease;
+}
+
+.music-player-card.playing .bar {
+    animation: equalize 1s infinite alternate ease-in-out;
+}
+.bar:nth-child(1) { animation-delay: 0.1s; }
+.bar:nth-child(2) { animation-delay: 0.4s; }
+.bar:nth-child(3) { animation-delay: 0.2s; }
+.bar:nth-child(4) { animation-delay: 0.6s; }
+.bar:nth-child(5) { animation-delay: 0.3s; }
+.bar:nth-child(6) { animation-delay: 0.5s; }
+
+@keyframes equalize {
+    0% { height: 6px; }
+    100% { height: 35px; background: var(--text-brown); }
+}
+
+.progress-container { width: 100%; margin-bottom: 25px; }
+.player-progress-bar {
+    width: 100%; height: 8px;
+    background: rgba(200, 162, 122, 0.2);
+    border-radius: 10px; overflow: hidden;
+    cursor: pointer;
+}
+.player-progress-current {
+    width: 0%; height: 100%;
+    background: var(--text-brown);
+    border-radius: 10px; transition: width 0.1s linear;
+}
+.time-info {
+    display: flex; justify-content: space-between;
+    font-size: 0.8rem; font-weight: 600;
+    color: var(--text-brown); margin-top: 6px;
+}
+
+.control-btn {
+    background: var(--text-dark); color: #FFF;
+    border: none; padding: 14px 35px;
+    border-radius: 30px; font-weight: 700;
+    font-size: 1rem; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(74, 59, 47, 0.25);
+    transition: all 0.3s ease; width: 100%;
+}
+.control-btn:hover { background: var(--text-brown); transform: translateY(-2px); }
+
+/* ================= SECTION 4: SURAT DIGITAL ================= */
+.glass-paper-card {
+    background: var(--white-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-glass);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-float);
+    max-width: 650px; width: 100%;
+    position: relative;
+    text-align: left;
+}
+
+.letter-header {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px dashed var(--accent-tan);
+    padding-bottom: 15px; margin-bottom: 25px;
+    font-weight: 700; color: var(--text-brown);
+}
+
+.sound-toggle-btn {
+    background: rgba(200, 162, 122, 0.2); border: none;
+    padding: 6px 12px; border-radius: 15px;
+    font-size: 0.75rem; font-weight: 700;
+    color: var(--text-dark); cursor: pointer;
+    transition: 0.3s;
+}
+.sound-toggle-btn.active { background: var(--text-brown); color: #FFF; }
+
+.typewriter-content {
+    font-size: 1.05rem;
+    color: var(--text-dark);
+    line-height: 1.8;
+    min-height: 250px;
+}
+
+.typewriter-text { display: inline; white-space: pre-wrap; }
+.cursor {
+    display: inline-block; font-weight: 700; color: var(--text-brown);
+    animation: blink 0.8s infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ================= SECTION 5: VIDEO ================= */
+.cute-video-frame {
+    background: #FFFFFF;
+    padding: 20px; border-radius: 24px;
+    box-shadow: var(--shadow-float);
+    max-width: 550px; width: 100%;
+    position: relative;
+    border: 6px solid var(--white-glass);
+}
+
+.video-decor { position: absolute; font-size: 2rem; z-index: 10; }
+.decor-top { top: -15px; right: 20px; animation: bounce 3s infinite; }
+.decor-bottom { bottom: -15px; left: 20px; animation: bounce 3s infinite 1.5s; }
+
+.video-wrapper {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    border-radius: 14px; overflow: hidden; background: #000;
+}
+
+video { width: 100%; height: 100%; object-fit: cover; }
+
+.video-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(74, 59, 47, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex; justify-content: center; align-items: center;
+    transition: opacity 0.4s ease;
+}
+
+.video-play-btn {
+    background: var(--white-glass); border: 2px solid #FFF;
+    color: var(--text-dark); padding: 15px 30px;
+    border-radius: 30px; font-weight: 800; font-size: 1rem;
+    cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+.video-play-btn:hover { transform: scale(1.08); background: #FFF; }
+
+/* ================= SECTION 6: CLOSING ================= */
+.final-card { margin-bottom: 50px; min-height: auto; }
+.final-message { font-family: var(--font-sweet); font-size: 1.6rem; line-height: 1.6; }
+
+.grand-finale { text-align: center; position: relative; padding: 40px 0; }
+.finale-title {
+    font-family: var(--font-main);
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    font-weight: 800; color: var(--text-dark);
+    line-height: 1.3; margin-bottom: 1rem;
+    animation: heartbeat 1.5s infinite alternate ease-in-out;
+}
+.finale-subtitle { font-size: 1.1rem; color: var(--text-brown); margin-bottom: 2.5rem; }
+
+.replay-btn {
+    background: linear-gradient(135deg, var(--text-brown), var(--text-dark));
+    color: #FFF; border: none; padding: 16px 40px;
+    border-radius: 40px; font-weight: 700; font-size: 1.05rem;
+    cursor: pointer; box-shadow: 0 10px 30px rgba(74, 59, 47, 0.3);
+    transition: all 0.3s ease;
+}
+.replay-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(74, 59, 47, 0.4); }
+
+/* ================= RESPONSIVE ADJUSTMENTS ================= */
+@media (max-width: 600px) {
+    .section { padding: 40px 0; min-height: 85vh; }
+    .korean-photobox { max-width: 320px; padding: 20px 15px 15px; }
+    .glass-paper-card { padding: 25px 20px; }
+    .typewriter-content { font-size: 0.95rem; }
+    .final-message { font-size: 1.35rem; }
+    .bgm-controller { bottom: 15px; right: 15px; padding: 6px 12px; }
+    .volume-slider-container { width: 50px; }
+}

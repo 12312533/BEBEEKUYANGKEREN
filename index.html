@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Proud of U Bebee! ❤️</title>
+    <!-- Google Fonts untuk nuansa Sweet, Elegant, & Cozy -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================= LOADING SCREEN ================= -->
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="heart-pulse">❤️</div>
+            <p class="loader-text">Preparing Something Special...</p>
+            <div class="progress-bar-container">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="loading-percentage" id="loading-percent">0%</span>
+        </div>
+    </div>
+
+    <!-- ================= CANVAS BACKGROUND & BLOBS ================= -->
+    <canvas id="particle-canvas"></canvas>
+    <div class="floating-blob blob-1"></div>
+    <div class="floating-blob blob-2"></div>
+    <div class="floating-blob blob-3"></div>
+    <div class="grain-overlay"></div>
+
+    <!-- ================= FLOATING BGM CONTROLLER ================= -->
+    <div class="bgm-controller" id="bgm-widget">
+        <button id="bgm-toggle" class="bgm-btn" title="Play/Pause Background Music">
+            <span class="music-icon">🎵</span>
+            <span class="bgm-status">BGM</span>
+        </button>
+        <div class="volume-slider-container">
+            <input type="range" id="bgm-volume" min="0" max="100" value="30" title="Volume BGM">
+        </div>
+    </div>
+
+    <!-- ================= AUDIO ELEMENTS (HIDDEN) ================= -->
+    <audio id="bgm-audio" src="prayer-for-her-128-ytshorts.savetube.me.mp3" loop preload="auto"></audio>
+    <audio id="player-audio" src="vn.mp3" preload="auto"></audio>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-container" id="main-content">
+        
+        <!-- --- SECTION 1: HEADLINE --- -->
+        <section class="section headline-section" id="headline-section">
+            <div class="badge-tag"> Special Present For You </div>
+            <h1 class="main-title">
+                <span class="heart-deco">❤️</span> 
+                PROUD OF U BEBEE 
+                <span class="heart-deco">❤️</span>
+            </h1>
+            <p class="subtitle">SAYANGGG KM KERENN BANGEETTTTT</p>
+            <div class="scroll-indicator" id="scroll-btn">
+                <span>Scroll Perlahan</span>
+                <div class="arrow-down">↓</div>
+            </div>
+        </section>
+
+        <!-- --- SECTION 2: KOREAN PHOTOBOX --- -->
+        <section class="section photobox-section">
+            <h2 class="section-title">Perempuan Cantik itu</h2>
+            <p class="section-desc">Sayaanggg km cantikk sekalii loo</p>
+            
+            <!-- Korea Photobox Frame (4-cut / 3-cut style) -->
+            <div class="korean-photobox">
+                <div class="tape tape-top-left"></div>
+                <div class="tape tape-top-right"></div>
+                
+                <div class="photo-frame" data-tilt>
+                    <div class="sticker sticker-1">🎀</div>
+                    <img src="kira111.jpeg" alt="Momen 1" class="photo-img" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&auto=format&fit=crop&q=80'">
+                    <span class="photo-caption">My Favorite Smile ✨</span>
+                </div>
+                
+                <div class="photo-frame" data-tilt>
+                    <div class="sticker sticker-2">🐻</div>
+                    <img src="kra2.jpeg" alt="Momen 2" class="photo-img" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80'">
+                    <span class="photo-caption">Selalu Cantik 🌸</span>
+                </div>
+                
+                <div class="photo-frame" data-tilt>
+                    <div class="sticker sticker-3">💌</div>
+                    <img src="kiraa3.jpeg" alt="Momen 3" class="photo-img" onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop&q=80'">
+                    <span class="photo-caption">Kesayangan Mas Anang ❤️</span>
+                </div>
+
+                <div class="photobox-footer">
+                    <span>BEBEE BEST MOMENTS • EST. 2025</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- SECTION 3: MUSIC PLAYER --- -->
+        <section class="section music-section">
+            <h2 class="section-title">🎵 KALAU MAS ANANG SIH YES</h2>
+            <p class="section-desc">nyanyi buat bebeeee</p>
+            
+            <!-- Cute Glassmorphism Music Player -->
+            <div class="music-player-card">
+                <div class="player-glow"></div>
+                <div class="player-header">
+                    <div class="disc-icon" id="disc-icon">💿</div>
+                    <div class="track-info">
+                        <h3 class="track-title">Lagu Biar Kebius Buat Bebee</h3>
+                        <p class="track-artist">Muahh</p>
+                    </div>
+                </div>
+
+                <!-- Animated Music Visualizer -->
+                <div class="visualizer" id="visualizer">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                    <span class="bar"></span><span class="bar"></span>
+                </div>
+
+                <div class="progress-container" id="player-progress-container">
+                    <div class="player-progress-bar">
+                        <div class="player-progress-current" id="player-progress"></div>
+                    </div>
+                    <div class="time-info">
+                        <span id="current-time">0:00</span>
+                        <span id="total-time">0:00</span>
+                    </div>
+                </div>
+
+                <div class="player-controls">
+                    <button class="control-btn" id="btn-play-music" title="Play Music">▶ PLAY</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- SECTION 4: SURAT DIGITAL (TYPEWRITER) --- -->
+        <section class="section letter-section" id="letter-section">
+            <h2 class="section-title">💌 Surat Untuk Bebee</h2>
+            
+            <div class="glass-paper-card">
+                <div class="tape tape-center"></div>
+                <div class="letter-header">
+                    <span>To: Bebee Kesayangan</span>
+                    <button id="toggle-type-sound" class="sound-toggle-btn active" title="Suara Ketikan">
+                        🔊 Suara Ketikan: ON
+                    </button>
+                </div>
+                
+                <!-- Typewriter Container -->
+                <div class="typewriter-content">
+                    <p id="typewriter-text-1" class="typewriter-text"></p>
+                    <span class="cursor" id="cursor-1">|</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- SECTION 5: VIDEO --- -->
+        <section class="section video-section">
+            <h2 class="section-title">🎥 SIAPA NIH</h2>
+            <p class="section-desc">Ada pesan singkat buat kamuu!</p>
+            
+            <div class="cute-video-frame">
+                <div class="video-decor decor-top">✨</div>
+                <div class="video-decor decor-bottom">❤️</div>
+                
+                <div class="video-wrapper">
+                    <video id="special-video" src="kira33.mp4" playsinline></video>
+                    <div class="video-overlay" id="video-overlay">
+                        <button class="video-play-btn" id="btn-play-video">
+                            <span>▶ PLAY VIDEO</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- SECTION 6: PENUTUP & BIG MESSAGE --- -->
+        <section class="section closing-section" id="closing-section">
+            <div class="glass-paper-card final-card">
+                <div class="typewriter-content">
+                    <p id="typewriter-text-2" class="typewriter-text final-message"></p>
+                    <span class="cursor" id="cursor-2">|</span>
+                </div>
+            </div>
+
+            <!-- Big Love Finale -->
+            <div class="grand-finale" id="grand-finale">
+                <div class="hearts-explosion" id="hearts-explosion"></div>
+                <h1 class="finale-title">
+                    ❤️❤️❤️<br>
+                    I LOVE U BEBEE<br>
+                    ❤️❤️❤️
+                </h1>
+                <p class="finale-subtitle">BEEBEE LOVEE UU SAYANGG WOI SAYANG WOOII</p>
+                <button class="replay-btn" id="btn-replay">LOVE UUUU</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
